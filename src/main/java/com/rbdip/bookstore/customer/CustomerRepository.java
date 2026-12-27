@@ -9,24 +9,22 @@ import org.springframework.transaction.annotation.Transactional;
 
 public interface CustomerRepository extends JpaRepository<Customer, Long> {
 
-  Optional<Customer> findByFullNameAndAddressAndPhone(String fullName,
-                                                      String address,
-                                                      String phone);
+    Optional<Customer> findByNameAndAddressAndPhone(CustomerName name, String address, String phone);
 
-  @Modifying
-  @Query(value = """
-            INSERT INTO customers (full_name, address, phone)
-            VALUES (:fullName, :address, :phone)
-            ON CONFLICT (full_name, address, phone) DO NOTHING
+    @Modifying
+    @Query(value = """
+            INSERT INTO customers (first_name, last_name, address, phone)
+            VALUES (:#{#name.firstName()}, :#{#name.lastName()}, :address, :phone)
+            ON CONFLICT (first_name, last_name, address, phone) DO NOTHING
             """, nativeQuery = true)
-  void insertIfAbsent(@Param("fullName") String fullName,
-                      @Param("address") String address,
-                      @Param("phone") String phone);
+    void insertIfAbsent(
+            @Param("name") CustomerName name,
+            @Param("address") String address,
+            @Param("phone") String phone);
 
-  @Transactional
-  default Customer findOrCreate(String fullName, String address, String phone) {
-    insertIfAbsent(fullName, address, phone);
-    return findByFullNameAndAddressAndPhone(fullName, address, phone)
-        .orElseThrow();
-  }
+    @Transactional
+    default Customer findOrCreate(CustomerName name, String address, String phone) {
+        insertIfAbsent(name, address, phone);
+        return findByNameAndAddressAndPhone(name, address, phone).orElseThrow();
+    }
 }
