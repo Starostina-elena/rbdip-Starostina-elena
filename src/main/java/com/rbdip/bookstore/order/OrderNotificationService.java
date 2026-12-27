@@ -8,13 +8,9 @@ import org.springframework.stereotype.Service;
 @Service
 class OrderNotificationService {
 
-  private static final Logger LOGGER =
-      LoggerFactory.getLogger(OrderNotificationService.class);
+    private static final Logger LOGGER = LoggerFactory.getLogger(OrderNotificationService.class);
 
-  void sendConfirmation(Order order, BigDecimal total) {
-    if (LOGGER.isInfoEnabled()) {
-      LOGGER.info("[email] Dear {}, your order #{} for {} has been placed.",
-                  order.getCustomerFullName(), order.getId(), total);
+    void sendConfirmation(String customerName, Long orderId, BigDecimal total) {
+        LOGGER.info("[email] Dear {}, your order #{} for {} has been placed.", customerName, orderId, total);
     }
-  }
 }
