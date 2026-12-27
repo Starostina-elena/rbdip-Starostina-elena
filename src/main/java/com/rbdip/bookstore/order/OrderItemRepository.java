@@ -1,11 +1,9 @@
 package com.rbdip.bookstore.order;
 
-import java.util.List;
-import org.springframework.data.jpa.repository.EntityGraph;
+import com.rbdip.bookstore.customer.CustomerName;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface OrderItemRepository extends JpaRepository<OrderItem, Long> {
 
-    @EntityGraph(attributePaths = "product")
-    List<OrderItem> findByOrderId(Long orderId);
+    boolean existsByProductIdAndOrderCustomerName(Long productId, CustomerName name);
 }

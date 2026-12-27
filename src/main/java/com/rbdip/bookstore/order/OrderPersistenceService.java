@@ -11,24 +11,19 @@ class OrderPersistenceService {
 
     private final CustomerRepository customerRepository;
     private final OrderRepository orderRepository;
-    private final OrderItemRepository orderItemRepository;
 
-    OrderPersistenceService(
-            CustomerRepository customerRepository,
-            OrderRepository orderRepository,
-            OrderItemRepository orderItemRepository) {
+    OrderPersistenceService(CustomerRepository customerRepository, OrderRepository orderRepository) {
         this.customerRepository = customerRepository;
         this.orderRepository = orderRepository;
-        this.orderItemRepository = orderItemRepository;
     }
 
     Order save(CreateOrderRequest request, List<OrderLine> lines) {
         CustomerName name = CustomerName.parse(request.customerFullName());
         Customer customer = customerRepository.findOrCreate(name, request.customerAddress(), request.customerPhone());
-        Order order = orderRepository.save(new Order(customer, "new"));
+        Order order = new Order(customer, "new");
         for (OrderLine line : lines) {
-            orderItemRepository.save(line.toOrderItem(order.getId()));
+            order.addItem(line.product(), line.quantity());
         }
-        return order;
+        return orderRepository.save(order);
     }
 }
