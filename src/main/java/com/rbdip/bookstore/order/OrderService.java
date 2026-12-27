@@ -34,7 +34,7 @@ public class OrderService {
                 request.couponCode());
 
         Order order = persistenceService.save(request, lines);
-        notificationService.sendConfirmation(order, total);
+        notificationService.sendConfirmation(request.customerFullName(), order.getId(), total);
         return order;
     }
 }
