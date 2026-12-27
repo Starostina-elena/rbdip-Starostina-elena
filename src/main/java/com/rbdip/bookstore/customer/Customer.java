@@ -1,6 +1,7 @@
 package com.rbdip.bookstore.customer;
 
 import jakarta.persistence.Column;
+import jakarta.persistence.Embedded;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -18,8 +19,8 @@ public class Customer {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "full_name", nullable = false)
-    private String fullName;
+    @Embedded
+    private CustomerName name;
 
     @Column(length = ADDRESS_LENGTH)
     private String address;
@@ -36,7 +37,7 @@ public class Customer {
     }
 
     public String getFullName() {
-        return fullName;
+        return name.fullName();
     }
 
     public String getAddress() {

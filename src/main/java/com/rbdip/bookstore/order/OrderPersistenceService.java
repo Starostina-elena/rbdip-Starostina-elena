@@ -1,6 +1,7 @@
 package com.rbdip.bookstore.order;
 
 import com.rbdip.bookstore.customer.Customer;
+import com.rbdip.bookstore.customer.CustomerName;
 import com.rbdip.bookstore.customer.CustomerRepository;
 import java.util.List;
 import org.springframework.stereotype.Service;
@@ -22,8 +23,8 @@ class OrderPersistenceService {
     }
 
     Order save(CreateOrderRequest request, List<OrderLine> lines) {
-        Customer customer = customerRepository.findOrCreate(
-                request.customerFullName(), request.customerAddress(), request.customerPhone());
+        CustomerName name = CustomerName.parse(request.customerFullName());
+        Customer customer = customerRepository.findOrCreate(name, request.customerAddress(), request.customerPhone());
         Order order = orderRepository.save(new Order(customer, "new"));
         for (OrderLine line : lines) {
             orderItemRepository.save(line.toOrderItem(order.getId()));
