@@ -7,8 +7,4 @@ record OrderLine(Product product, int quantity) {
     PricingCalculator.LineItem toPricingItem() {
         return new PricingCalculator.LineItem(product.getPrice(), quantity);
     }
-
-    OrderItem toOrderItem(Long orderId) {
-        return new OrderItem(orderId, product, quantity);
-    }
 }
